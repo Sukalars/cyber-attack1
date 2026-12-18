@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive cyber safety challenge about phishing, passwords, malware and online safety.">
+  <meta name="theme-color" content="#102b46">
+  <title>Cyber Safety Challenge</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+
+    <main>
+      <section class="intro-header" aria-labelledby="page-title">
+        <h1 id="page-title">Cyber Attack: Interactive Learning Challenge</h1>
+        <p>Explore common cyber threats, understand how they affect people and devices, and practise making safer decisions online.</p>
+        <div class="safety-notice"><strong>Educational simulation:</strong> This activity is designed for classroom learning. It contains no real malware, harmful links, or instructions for carrying out cyber attacks.</div>
+      </section>
+
+
+
+      <section class="activity-card" id="activity">
+        <div class="activity-heading">
+          <div>
+            <p class="eyebrow">YOUR MISSION</p>
+            <h2>Cyber threat challenge</h2>
+            <p class="muted">Read each situation and choose the safest response.</p>
+          </div>
+          <span class="step-pill" id="step-pill">QUESTION 01 / 08</span>
+        </div>
+
+        <section class="intro-view" id="intro-view">
+          <div class="intro-banner" id="knowledge">
+            <span class="intro-icon">📘</span>
+            <div>
+              <p class="eyebrow">BEFORE YOU BEGIN</p>
+              <h3>First, build your cyber safety knowledge</h3>
+              <p class="muted">Review these key ideas, then put what you have learned into practice in the challenge.</p>
+            </div>
+          </div>
+
+          <div class="knowledge-grid">
+            <article class="knowledge-card">
+              <span>🎣</span><h3>Phishing & smishing</h3>
+              <p>Fraudulent emails or text messages try to trick you into clicking harmful links, opening attachments or sharing private information.</p>
+              <strong>Remember:</strong><p>Check the sender and destination carefully. Visit organisations through their official website or app.</p>
+            </article>
+            <article class="knowledge-card">
+              <span>🔐</span><h3>Password protection</h3>
+              <p>Weak or reused passwords make it easier for attackers to access multiple accounts if one password is exposed.</p>
+              <strong>Remember:</strong><p>Use a unique, strong password for each account and enable multi-factor authentication.</p>
+            </article>
+            <article class="knowledge-card">
+              <span>🦠</span><h3>Malware & unsafe downloads</h3>
+              <p>Malware is harmful software that can damage devices, steal information or allow unauthorised access.</p>
+              <strong>Remember:</strong><p>Download apps and updates only from trusted sources. Do not trust alarming pop-ups.</p>
+            </article>
+            <article class="knowledge-card">
+              <span>📶</span><h3>Public Wi-Fi safety</h3>
+              <p>Unknown or fake Wi-Fi hotspots may expose your activity or imitate a trusted network.</p>
+              <strong>Remember:</strong><p>Confirm the network name and avoid sensitive transactions on untrusted connections.</p>
+            </article>
+            <article class="knowledge-card">
+              <span>🎭</span><h3>Social engineering</h3>
+              <p>Scammers may pretend to be a trusted person or organisation and pressure you to reveal information or act quickly.</p>
+              <strong>Remember:</strong><p>Pause, verify requests independently and never share passwords or one-time codes.</p>
+            </article>
+            <article class="knowledge-card">
+              <span>🛡️</span><h3>Privacy & account safety</h3>
+              <p>Oversharing personal details or ignoring unusual sign-in alerts can put your identity and accounts at risk.</p>
+              <strong>Remember:</strong><p>Limit what you share, review privacy settings and respond promptly to unexpected login alerts.</p>
+            </article>
+          </div>
+
+          <div class="quick-check">
+            <strong>Before you start, remember these 3 rules:</strong>
+            <div><span>01</span> Stop and think before clicking or responding.</div>
+            <div><span>02</span> Verify unexpected messages using official channels.</div>
+            <div><span>03</span> Never share passwords or verification codes.</div>
+          </div>
+          <button class="btn btn-primary start-btn" id="start-btn">I'm ready — start the challenge <span>→</span></button>
+        </section>
+
+        <div class="progress-row" id="progress-row" hidden>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <span id="progress-label">0% completed</span>
+        </div>
+
+        <div class="question-layout" id="question-view" hidden>
+          <div class="scenario-panel">
+            <div class="scenario-icon" id="scenario-icon">✉</div>
+            <span class="category-label" id="category-label">PHISHING</span>
+            <h3 id="question-title">A message that feels urgent</h3>
+            <p id="question-text"></p>
+            <div class="hint-box"><span>💡</span><p><strong>Think about it:</strong> Is the sender genuine? Are they pressuring you to act quickly?</p></div>
+          </div>
+          <div class="answer-panel">
+            <h3>What would you do?</h3>
+            <p class="muted small">Select one answer below.</p>
+            <div class="answer-list" id="answer-list"></div>
+            <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+            <button class="btn btn-primary btn-next" id="next-btn" disabled>Submit answer <span>→</span></button>
+          </div>
+        </div>
+
+        <section class="results-view" id="results-view" hidden>
+          <div class="result-medal" id="result-medal">★</div>
+          <p class="eyebrow">CHALLENGE COMPLETE</p>
+          <h2 id="result-title">Well done!</h2>
+          <p class="muted" id="result-message"></p>
+          <div class="score-grid">
+            <div><strong id="final-score">0/8</strong><span>YOUR SCORE</span></div>
+            <div><strong id="final-percent">0%</strong><span>ACCURACY</span></div>
+            <div><strong id="correct-count">0</strong><span>CORRECT</span></div>
+          </div>
+          <div class="result-note" id="result-note"></div>
+          <button class="btn btn-primary" id="restart-btn">Try again ↻</button>
+        </section>
+      </section>
+
+      <section class="learn-section" id="tips">
+        <div><p class="eyebrow">STAY ONE STEP AHEAD</p><h2>Remember these safety habits</h2></div>
+        <div class="tips-grid">
+          <article class="tip-card"><span>🔗</span><h3>Check before you click</h3><p>Inspect links and sender details before opening unexpected messages.</p></article>
+          <article class="tip-card"><span>🔐</span><h3>Protect your accounts</h3><p>Use unique passwords and enable multi-factor authentication.</p></article>
+          <article class="tip-card"><span>🛡️</span><h3>Keep devices updated</h3><p>Install updates from trusted sources and use reputable security tools.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer><span>CYBER SAFETY LEARNING</span><span>Learn • Identify • Protect</span></footer>
+  </div>
+</body>
+</html>
