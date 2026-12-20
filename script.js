@@ -1,232 +1,296 @@
-const questions = [
-  {
-    category: "PHISHING", icon: "✉", title: "A message that feels urgent",
-    text: "You receive a text message claiming that a parcel cannot be delivered until you pay a small fee. The message includes an unfamiliar link and says you must act today.",
-    answers: [
-      "Open the link and enter your bank card details.",
-      "Ignore the link, check the delivery through the courier's official website or app, and report the message.",
-      "Forward the message to friends to ask whether they have received it."
-    ],
-    correct: 1,
-    feedback: "This is a possible smishing (SMS phishing) attempt. Check delivery information using the courier's official app or website, not the message link."
-  },
-  {
-    category: "PASSWORD SECURITY", icon: "🔐", title: "One password for every account",
-    text: "You use the same short password for your email, social media and online banking because it is easier to remember.",
-    answers: [
-      "Keep using it because remembering one password is convenient.",
-      "Share it with a trusted friend so they can help you remember.",
-      "Use a unique, strong password for each account and turn on multi-factor authentication."
-    ],
-    correct: 2,
-    feedback: "A unique password for each account limits the damage if one service is breached. A password manager and multi-factor authentication can add protection."
-  },
-  {
-    category: "PUBLIC WI-FI", icon: "📶", title: "An unfamiliar Wi-Fi hotspot",
-    text: "At a café, you see two networks with similar names. One is labelled 'Cafe_Free_WiFi_5G' but staff cannot confirm who operates it. You need to check your bank account.",
-    answers: [
-      "Connect to whichever network has the strongest signal and sign in.",
-      "Ask staff to confirm the official network; avoid sensitive transactions on an untrusted connection.",
-      "Use the network and disable your phone's screen lock."
-    ],
-    correct: 1,
-    feedback: "Lookalike hotspots can be used to trick people. Confirm the correct network and use mobile data or another trusted connection for sensitive activity."
-  },
-  {
-    category: "MALWARE", icon: "🦠", title: "A surprise software download",
-    text: "A pop-up says your computer is infected and asks you to download a free 'security cleaner' from an unfamiliar website immediately.",
-    answers: [
-      "Close the pop-up and run a scan using security software already installed or obtained from a trusted provider.",
-      "Download the cleaner because the warning looks official.",
-      "Disable your device's security settings so the download works."
-    ],
-    correct: 0,
-    feedback: "Fake security alerts can distribute malware. Do not download software from pop-ups. Use trusted security tools and official sources."
-  },
-  {
-    category: "SOCIAL ENGINEERING", icon: "🎭", title: "A caller asks for a verification code",
-    text: "Someone calls claiming to be from technical support. They say your account is at risk and ask you to read out the one-time verification code sent to your phone.",
-    answers: [
-      "Read the code because the caller knows your name.",
-      "Ask them to wait while you find the message.",
-      "Do not share the code. End the call and contact the organisation using a verified contact method."
-    ],
-    correct: 2,
-    feedback: "One-time codes are designed to verify you. A genuine support worker should not need you to disclose them. Contact the organisation independently."
-  },
-  {
-    category: "PRIVACY", icon: "📸", title: "A public post reveals too much",
-    text: "You are about to post a holiday photo that shows your boarding pass and the address label on your luggage.",
-    answers: [
-      "Post it publicly because the trip is exciting.",
-      "Remove or cover personal details and review the audience before sharing.",
-      "Add your phone number so people can contact you if needed."
-    ],
-    correct: 1,
-    feedback: "Boarding passes and address labels may reveal personal information. Check images carefully and limit who can see personal posts."
-  },
-  {
-    category: "ACCOUNT SECURITY", icon: "🚨", title: "A login alert you did not expect",
-    text: "You receive a notification about a successful sign-in from a location you do not recognise. You did not try to log in.",
-    answers: [
-      "Ignore it because the notification may be a mistake.",
-      "Reply to the notification with your password.",
-      "Visit the service through its official app or typed address, change your password, review active sessions and enable multi-factor authentication."
-    ],
-    correct: 2,
-    feedback: "Treat unexpected login alerts seriously. Use the official service, secure your account, sign out unknown sessions and check recovery details."
-  },
-  {
-    category: "SAFE BROWSING", icon: "🌐", title: "A website asks for unnecessary details",
-    text: "A website offering a free game asks for your full name, home address, date of birth and payment card details before you can download it.",
-    answers: [
-      "Stop and assess whether the website is trustworthy and whether the information is genuinely necessary.",
-      "Enter all details because the game is free.",
-      "Use a family member's personal information instead."
-    ],
-    correct: 0,
-    feedback: "Be cautious when a service requests excessive personal information. Check the website's legitimacy and privacy practices, and avoid sharing unnecessary data."
+/* =========================================================
+   Ransomware: Interactive Cyber Attack Demonstration
+   Client-side classroom simulation only. No real files affected.
+   ========================================================= */
+
+(function () {
+  "use strict";
+
+  const SAMPLE_FILES = [
+    "essay.docx",
+    "budget.xlsx",
+    "slides.pptx",
+    "photos.zip"
+  ];
+
+  const STAGES = [
+    {
+      heading: "Stage 1 — Initial Entry",
+      intro: "The ransomware first reaches a computer through a deceptive email, link, or download.",
+      activeCards: [0],
+      encryptedPct: "0%",
+      encryptedSub: "Normal",
+      accessPct: "100%",
+      accessSub: "Normal",
+      progress: 6,
+      fileState: "normal",
+      vaultText: "4 / 4 accessible",
+      lessonTitle: "What is happening?",
+      lessonBody:
+        "Phishing emails, fake software updates, and compromised links are common entry points. Users may unknowingly trigger ransomware simply by opening an attachment or running an unverified file.",
+      showRansomNote: false
+    },
+    {
+      heading: "Stage 2 — Execution",
+      intro: "Once opened, the malicious program runs in the background inside the user's computer.",
+      activeCards: [0, 1],
+      encryptedPct: "10%",
+      encryptedSub: "Starting",
+      accessPct: "95%",
+      accessSub: "Normal",
+      progress: 18,
+      fileState: "normal",
+      vaultText: "4 / 4 accessible",
+      lessonTitle: "What is happening?",
+      lessonBody:
+        "The malware launches with the active user's permissions and prepares to locate valuable data. At this stage, the desktop can still look completely normal while background activity begins.",
+      showRansomNote: false
+    },
+    {
+      heading: "Stage 3 — File Discovery",
+      intro: "The malware scans the device for personal documents, spreadsheets, slides, and connected folders.",
+      activeCards: [0, 1, 2],
+      encryptedPct: "35%",
+      encryptedSub: "Targeting",
+      accessPct: "70%",
+      accessSub: "Slowing down",
+      progress: 42,
+      fileState: "scanning",
+      vaultText: "Scanning 4 files...",
+      lessonTitle: "What is happening?",
+      lessonBody:
+        "Ransomware searches local drives and reachable shared folders to identify high-value files—such as assignments, work records, and project archives—before locking them.",
+      showRansomNote: false
+    },
+    {
+      heading: "Stage 4 — File Encryption",
+      intro: "Target files are scrambled or locked so they can no longer be opened normally.",
+      activeCards: [0, 1, 2, 3],
+      encryptedPct: "100%",
+      encryptedSub: "All files locked",
+      accessPct: "15%",
+      accessSub: "Restricted",
+      progress: 92,
+      fileState: "locked",
+      vaultText: "0 / 4 accessible",
+      lessonTitle: "What is happening?",
+      lessonBody:
+        "The ransomware replaces readable documents with locked versions (simulated here with a .locked extension). Without the matching decryption key, the original contents cannot be opened.",
+      showRansomNote: false
+    },
+    {
+      heading: "Stage 5 — Ransom Demand",
+      intro: "A notice appears warning that files are locked and demanding payment to restore access.",
+      activeCards: [0, 1, 2, 3],
+      encryptedPct: "100%",
+      encryptedSub: "Locked",
+      accessPct: "0%",
+      accessSub: "Ransom screen",
+      progress: 100,
+      fileState: "locked",
+      vaultText: "0 / 4 accessible (Locked)",
+      lessonTitle: "The key lesson:",
+      lessonBody:
+        "Ransomware combines file encryption with urgency—such as countdown timers and threats—to pressure victims into paying. Even if a payment is sent, regaining access is never guaranteed.",
+      showRansomNote: true
+    }
+  ];
+
+  let currentStage = 0;
+  let timerId = null;
+  let remainingSeconds = 72 * 3600 - 1;
+
+  // DOM References
+  const stageTabs = document.querySelectorAll(".stage-tab");
+  const flowCards = document.querySelectorAll(".flow-card");
+  const stageHeading = document.getElementById("stage-heading");
+  const stageIntro = document.getElementById("stage-intro");
+  const fileGrid = document.getElementById("file-grid");
+  const vaultStatusText = document.getElementById("vault-status-text");
+  const ransomPreview = document.getElementById("ransom-preview");
+  const mockTimer = document.getElementById("mock-timer");
+  const lessonTitle = document.getElementById("lesson-title");
+  const lessonBody = document.getElementById("lesson-body");
+
+  const metricEncrypted = document.getElementById("metric-encrypted");
+  const metricEncryptedSub = document.getElementById("metric-encrypted-sub");
+  const metricAccess = document.getElementById("metric-access");
+  const metricAccessSub = document.getElementById("metric-access-sub");
+  const progressTrack = document.getElementById("progress-track");
+  const progressFill = document.getElementById("progress-fill");
+
+  const btnReset = document.getElementById("btn-reset");
+  const btnNext = document.getElementById("btn-next");
+
+  const quizOptions = document.querySelectorAll(".quiz-option");
+  const quizFeedback = document.getElementById("quiz-feedback");
+
+  function formatTimer(totalSec) {
+    const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+    const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+    const secs = String(totalSec % 60).padStart(2, "0");
+    return hrs + ":" + mins + ":" + secs;
   }
-];
 
-let currentQuestion = 0;
-let selectedAnswer = null;
-let score = 0;
-let answersLog = [];
+  function stopMockTimer() {
+    if (timerId !== null) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
 
-const $ = (id) => document.getElementById(id);
-const letters = ["A", "B", "C"];
+  function startMockTimer() {
+    stopMockTimer();
+    remainingSeconds = 72 * 3600 - 1;
+    mockTimer.textContent = formatTimer(remainingSeconds);
 
-function renderQuestion() {
-  const q = questions[currentQuestion];
-  selectedAnswer = null;
-  $("question-view").hidden = false;
-  $("results-view").hidden = true;
-  $("progress-row").hidden = false;
-  $("step-pill").textContent = `QUESTION ${String(currentQuestion + 1).padStart(2, "0")} / ${String(questions.length).padStart(2, "0")}`;
-  $("progress-fill").style.width = `${(currentQuestion / questions.length) * 100}%`;
-  $("progress-label").textContent = `${Math.round((currentQuestion / questions.length) * 100)}% completed`;
-  $("category-label").textContent = q.category;
-  $("scenario-icon").textContent = q.icon;
-  $("question-title").textContent = q.title;
-  $("question-text").textContent = q.text;
-  $("feedback").hidden = true;
-  $("feedback").className = "feedback";
-  $("next-btn").disabled = true;
-  $("next-btn").innerHTML = 'Submit answer <span>→</span>';
+    timerId = setInterval(function () {
+      if (remainingSeconds > 0) {
+        remainingSeconds -= 1;
+        mockTimer.textContent = formatTimer(remainingSeconds);
+      }
+    }, 1000);
+  }
 
-  const list = $("answer-list");
-  list.replaceChildren();
-  q.answers.forEach((answerText, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "answer-option";
-    button.innerHTML = `<span class="option-letter">${letters[index]}</span><span></span>`;
-    button.querySelector("span:last-child").textContent = answerText;
-    button.addEventListener("click", () => selectAnswer(index));
-    list.appendChild(button);
+  function renderSampleFiles(fileState) {
+    fileGrid.innerHTML = "";
+
+    SAMPLE_FILES.forEach(function (filename) {
+      const chip = document.createElement("div");
+      chip.className = "file-chip";
+
+      const nameEl = document.createElement("span");
+      nameEl.className = "file-chip-name";
+
+      const stateEl = document.createElement("span");
+      stateEl.className = "file-chip-state";
+
+      if (fileState === "scanning") {
+        chip.classList.add("scanning");
+        nameEl.textContent = filename;
+        stateEl.textContent = "Scanning...";
+      } else if (fileState === "locked") {
+        chip.classList.add("locked");
+        nameEl.textContent = filename + ".locked";
+        stateEl.textContent = "Encrypted (mock)";
+      } else {
+        nameEl.textContent = filename;
+        stateEl.textContent = "Accessible";
+      }
+
+      chip.appendChild(nameEl);
+      chip.appendChild(stateEl);
+      fileGrid.appendChild(chip);
+    });
+  }
+
+  function renderStage(index) {
+    currentStage = Math.max(0, Math.min(STAGES.length - 1, index));
+    const data = STAGES[currentStage];
+
+    // Update tabs
+    stageTabs.forEach(function (tab, i) {
+      const isCurrent = i === currentStage;
+      tab.classList.toggle("active", isCurrent);
+      if (isCurrent) {
+        tab.setAttribute("aria-current", "step");
+      } else {
+        tab.removeAttribute("aria-current");
+      }
+    });
+
+    // Update flow cards
+    flowCards.forEach(function (card, i) {
+      card.classList.toggle("active", data.activeCards.indexOf(i) !== -1);
+    });
+
+    // Update left stage text & lesson
+    stageHeading.textContent = data.heading;
+    stageIntro.textContent = data.intro;
+    lessonTitle.textContent = data.lessonTitle;
+    lessonBody.textContent = data.lessonBody;
+
+    // Update sample files & ransom preview
+    vaultStatusText.textContent = data.vaultText;
+    renderSampleFiles(data.fileState);
+
+    if (data.showRansomNote) {
+      ransomPreview.classList.remove("hidden");
+      startMockTimer();
+    } else {
+      ransomPreview.classList.add("hidden");
+      stopMockTimer();
+    }
+
+    // Update right monitoring metrics
+    metricEncrypted.textContent = data.encryptedPct;
+    metricEncryptedSub.textContent = data.encryptedSub;
+    metricAccess.textContent = data.accessPct;
+    metricAccessSub.textContent = data.accessSub;
+    progressFill.style.width = data.progress + "%";
+    progressTrack.setAttribute("aria-valuenow", String(data.progress));
+
+    // Update Next / Restart button label
+    if (currentStage === STAGES.length - 1) {
+      btnNext.innerHTML = "Restart &#8635;";
+    } else {
+      btnNext.innerHTML = "Next Stage &rarr;";
+    }
+  }
+
+  function handleStudentCheck(button) {
+    const isCorrect = button.getAttribute("data-correct") === "true";
+
+    quizOptions.forEach(function (opt) {
+      opt.classList.remove("selected-correct", "selected-wrong");
+    });
+
+    quizFeedback.classList.remove("hidden");
+
+    if (isCorrect) {
+      button.classList.add("selected-correct");
+      quizFeedback.innerHTML =
+        "<strong>Correct!</strong> Ransomware locks or encrypts a victim&rsquo;s files and demands a financial payment to restore access.";
+    } else {
+      button.classList.add("selected-wrong");
+      quizFeedback.innerHTML =
+        "<strong>Not quite — try again.</strong> Focus on how ransomware blocks access to files and uses extortion.";
+    }
+  }
+
+  // Event listeners
+  stageTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      const target = Number(tab.getAttribute("data-stage"));
+      renderStage(target);
+    });
   });
-}
 
-function selectAnswer(index) {
-  if (answersLog[currentQuestion] !== undefined) return;
-  selectedAnswer = index;
-  [...$("answer-list").children].forEach((button, i) => {
-    button.classList.toggle("selected", i === index);
-  });
-  $("next-btn").disabled = false;
-}
-
-function submitAnswer() {
-  if (selectedAnswer === null || answersLog[currentQuestion] !== undefined) return;
-  const q = questions[currentQuestion];
-  const isCorrect = selectedAnswer === q.correct;
-  if (isCorrect) score += 1;
-  answersLog[currentQuestion] = { selected: selectedAnswer, correct: isCorrect };
-
-  [...$("answer-list").children].forEach((button, i) => {
-    button.disabled = true;
-    if (i === q.correct) button.classList.add("correct");
-    else if (i === selectedAnswer) button.classList.add("incorrect");
+  flowCards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      const target = Number(card.getAttribute("data-jump"));
+      renderStage(target);
+    });
   });
 
-  const feedback = $("feedback");
-  feedback.hidden = false;
-  feedback.className = `feedback ${isCorrect ? "good" : "bad"}`;
-  feedback.textContent = `${isCorrect ? "✓ Correct! " : "Not quite. "} ${q.feedback}`;
-  $("next-btn").disabled = false;
-  $("next-btn").innerHTML = currentQuestion === questions.length - 1
-    ? 'View my results <span>→</span>'
-    : 'Next scenario <span>→</span>';
-  $("progress-fill").style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
-  $("progress-label").textContent = `${Math.round(((currentQuestion + 1) / questions.length) * 100)}% completed`;
-}
+  btnReset.addEventListener("click", function () {
+    renderStage(0);
+  });
 
-function goNext() {
-  if (answersLog[currentQuestion] === undefined) {
-    submitAnswer();
-    return;
-  }
-  if (currentQuestion < questions.length - 1) {
-    currentQuestion += 1;
-    renderQuestion();
-  } else {
-    showResults();
-  }
-}
+  btnNext.addEventListener("click", function () {
+    if (currentStage === STAGES.length - 1) {
+      renderStage(0);
+    } else {
+      renderStage(currentStage + 1);
+    }
+  });
 
-function showResults() {
-  $("question-view").hidden = true;
-  $("results-view").hidden = false;
-  $("step-pill").textContent = "COMPLETED";
-  $("progress-fill").style.width = "100%";
-  $("progress-label").textContent = "100% completed";
-  const percent = Math.round((score / questions.length) * 100);
-  $("final-score").textContent = `${score}/${questions.length}`;
-  $("final-percent").textContent = `${percent}%`;
-  $("correct-count").textContent = String(score);
+  quizOptions.forEach(function (button) {
+    button.addEventListener("click", function () {
+      handleStudentCheck(button);
+    });
+  });
 
-  let title, message, note;
-  if (percent >= 88) {
-    title = "Excellent cyber awareness!";
-    message = "You made strong decisions across the scenarios.";
-    note = "Keep applying these habits: verify unexpected requests, protect account credentials and report suspicious activity.";
-  } else if (percent >= 63) {
-    title = "Good effort — keep learning!";
-    message = "You recognised several threats. Review the explanations to strengthen your cyber safety habits.";
-    note = "Focus on the scenarios you missed and practise checking links, protecting verification codes and limiting personal information.";
-  } else {
-    title = "A great start!";
-    message = "Cyber safety is a skill that improves with practice. Review the feedback and try again.";
-    note = "Remember: pause before responding, use official channels to verify requests and never share passwords or one-time codes.";
-  }
-  $("result-title").textContent = title;
-  $("result-message").textContent = message;
-  $("result-note").textContent = note;
-  $("result-medal").textContent = percent >= 88 ? "🏆" : percent >= 63 ? "⭐" : "🛡";
-}
-
-function startChallenge() {
-  $("intro-view").hidden = true;
-  $("results-view").hidden = true;
-  $("progress-row").hidden = false;
-  renderQuestion();
-}
-
-function restart() {
-  currentQuestion = 0;
-  selectedAnswer = null;
-  score = 0;
-  answersLog = [];
-  startChallenge();
-}
-
-$("start-btn").addEventListener("click", startChallenge);
-$("next-btn").addEventListener("click", goNext);
-$("restart-btn").addEventListener("click", restart);
-$("total-count").textContent = String(questions.length);
-$("step-pill").textContent = `QUESTION 01 / ${String(questions.length).padStart(2, "0")}`;
-$("progress-row").hidden = true;
-$("question-view").hidden = true;
-$("results-view").hidden = true;
-
+  // Initialize Stage 1
+  renderStage(0);
+})();

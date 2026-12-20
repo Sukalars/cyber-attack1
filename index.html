@@ -1,135 +1,205 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An interactive cyber safety challenge about phishing, passwords, malware and online safety.">
-  <meta name="theme-color" content="#102b46">
-  <title>Cyber Safety Challenge</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ransomware: Interactive Cyber Attack Demonstration</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="site-shell">
+  <div class="page-wrapper">
+    <!-- Title & Disclaimer -->
+    <header class="hero-header">
+      <h1>Ransomware: Interactive Cyber Attack Demonstration</h1>
+      <p class="subtitle">
+        A safe classroom simulation showing how ransomware moves from initial delivery to encrypting files and demanding payment.
+      </p>
+      <div class="notice-bar" role="note">
+        <strong>Educational simulation:</strong> This demonstration contains no real malware, encryption code, ransom demands, passwords, or network payloads. No real files on your device are accessed or modified.
+      </div>
+    </header>
 
-    <main>
-      <section class="intro-header" aria-labelledby="page-title">
-        <h1 id="page-title">Cyber Attack: Interactive Learning Challenge</h1>
-        <p>Explore common cyber threats, understand how they affect people and devices, and practise making safer decisions online.</p>
-        <div class="safety-notice"><strong>Educational simulation:</strong> This activity is designed for classroom learning. It contains no real malware, harmful links, or instructions for carrying out cyber attacks.</div>
-      </section>
+    <!-- 5-Stage Top Stepper Navigation -->
+    <nav class="stage-nav" aria-label="Simulation Stages">
+      <button type="button" class="stage-tab active" data-stage="0" aria-current="step">
+        <span class="tab-title">1. Entry</span>
+        <span class="tab-sub">Initial delivery</span>
+      </button>
+      <button type="button" class="stage-tab" data-stage="1">
+        <span class="tab-title">2. Execution</span>
+        <span class="tab-sub">Malware launches</span>
+      </button>
+      <button type="button" class="stage-tab" data-stage="2">
+        <span class="tab-title">3. Discovery</span>
+        <span class="tab-sub">Scanning files</span>
+      </button>
+      <button type="button" class="stage-tab" data-stage="3">
+        <span class="tab-title">4. Encryption</span>
+        <span class="tab-sub">Files locked</span>
+      </button>
+      <button type="button" class="stage-tab" data-stage="4">
+        <span class="tab-title">5. Extortion</span>
+        <span class="tab-sub">Payment demand</span>
+      </button>
+    </nav>
 
+    <!-- Main Two-Column Content Area -->
+    <main class="main-grid">
+      <!-- Left Column: Interactive Stage Demonstration -->
+      <section class="panel stage-panel" aria-live="polite">
+        <h2 id="stage-heading" class="stage-heading">Stage 1 — Initial Entry</h2>
+        <p id="stage-intro" class="stage-intro">
+          The ransomware first reaches a computer through a deceptive email, link, or download.
+        </p>
 
+        <!-- 4 Interactive Visual Flow Cards -->
+        <div class="flow-grid" role="group" aria-label="Attack flow diagram">
+          <button type="button" class="flow-card active" data-jump="0">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </span>
+            <span class="flow-title">Entry Point</span>
+            <span class="flow-desc">Phishing email, malicious attachment, or fake software download</span>
+          </button>
 
-      <section class="activity-card" id="activity">
-        <div class="activity-heading">
-          <div>
-            <p class="eyebrow">YOUR MISSION</p>
-            <h2>Cyber threat challenge</h2>
-            <p class="muted">Read each situation and choose the safest response.</p>
-          </div>
-          <span class="step-pill" id="step-pill">QUESTION 01 / 08</span>
+          <button type="button" class="flow-card" data-jump="1">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8" />
+                <path d="M12 17v4" />
+              </svg>
+            </span>
+            <span class="flow-title">User Computer</span>
+            <span class="flow-desc">Local operating system running the active user session</span>
+          </button>
+
+          <button type="button" class="flow-card" data-jump="2">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+              </svg>
+            </span>
+            <span class="flow-title">File System</span>
+            <span class="flow-desc">Documents, spreadsheets, slides, and connected folders</span>
+          </button>
+
+          <button type="button" class="flow-card" data-jump="3">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </span>
+            <span class="flow-title">Ransom Lock</span>
+            <span class="flow-desc">Encrypted files and payment demand screen</span>
+          </button>
         </div>
 
-        <section class="intro-view" id="intro-view">
-          <div class="intro-banner" id="knowledge">
-            <span class="intro-icon">📘</span>
-            <div>
-              <p class="eyebrow">BEFORE YOU BEGIN</p>
-              <h3>First, build your cyber safety knowledge</h3>
-              <p class="muted">Review these key ideas, then put what you have learned into practice in the challenge.</p>
+        <!-- Compact Simulated File Vault Strip -->
+        <div class="vault-strip" aria-label="Simulated sample files">
+          <div class="vault-strip-header">
+            <span class="vault-label">Simulated Sample Files</span>
+            <span id="vault-status-text" class="vault-status-text">4 / 4 accessible</span>
+          </div>
+          <div id="file-grid" class="file-grid">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+
+        <!-- Simulated Ransom Banner (Shown only on Stage 5) -->
+        <div id="ransom-preview" class="ransom-preview hidden">
+          <div class="ransom-preview-top">
+            <span class="ransom-badge">DEMO SCREEN — NOT REAL</span>
+            <span id="mock-timer" class="mock-timer">71:59:59</span>
+          </div>
+          <p class="ransom-preview-text">
+            <strong>Simulated Ransom Notice:</strong> Your mock files are locked. Attackers commonly display an urgent countdown and demand payment (for example, <em>0.15 Simulated BTC</em>) for a decryption key.
+          </p>
+        </div>
+
+        <!-- What is happening? / The key lesson: Box -->
+        <div class="lesson-box">
+          <h3 id="lesson-title" class="lesson-title">What is happening?</h3>
+          <p id="lesson-body" class="lesson-body">
+            Phishing emails, fake software updates, and compromised links are common entry points. Users may unknowingly trigger ransomware simply by opening an attachment or running an unverified file.
+          </p>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="stage-controls">
+          <button type="button" id="btn-reset" class="btn-secondary">Reset</button>
+          <button type="button" id="btn-next" class="btn-primary">Next Stage &rarr;</button>
+        </div>
+      </section>
+
+      <!-- Right Column: System Monitoring + Why It Matters + Student Check -->
+      <aside class="side-column">
+        <!-- System Monitoring Card -->
+        <section class="panel monitor-panel" aria-labelledby="monitor-title">
+          <h2 id="monitor-title" class="panel-heading">System Monitoring</h2>
+
+          <div class="metrics-row">
+            <div class="metric-card">
+              <span class="metric-label">FILES ENCRYPTED</span>
+              <span id="metric-encrypted" class="metric-value">0%</span>
+              <span id="metric-encrypted-sub" class="metric-sub">Normal</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">SYSTEM ACCESS</span>
+              <span id="metric-access" class="metric-value">100%</span>
+              <span id="metric-access-sub" class="metric-sub">Normal</span>
             </div>
           </div>
 
-          <div class="knowledge-grid">
-            <article class="knowledge-card">
-              <span>🎣</span><h3>Phishing & smishing</h3>
-              <p>Fraudulent emails or text messages try to trick you into clicking harmful links, opening attachments or sharing private information.</p>
-              <strong>Remember:</strong><p>Check the sender and destination carefully. Visit organisations through their official website or app.</p>
-            </article>
-            <article class="knowledge-card">
-              <span>🔐</span><h3>Password protection</h3>
-              <p>Weak or reused passwords make it easier for attackers to access multiple accounts if one password is exposed.</p>
-              <strong>Remember:</strong><p>Use a unique, strong password for each account and enable multi-factor authentication.</p>
-            </article>
-            <article class="knowledge-card">
-              <span>🦠</span><h3>Malware & unsafe downloads</h3>
-              <p>Malware is harmful software that can damage devices, steal information or allow unauthorised access.</p>
-              <strong>Remember:</strong><p>Download apps and updates only from trusted sources. Do not trust alarming pop-ups.</p>
-            </article>
-            <article class="knowledge-card">
-              <span>📶</span><h3>Public Wi-Fi safety</h3>
-              <p>Unknown or fake Wi-Fi hotspots may expose your activity or imitate a trusted network.</p>
-              <strong>Remember:</strong><p>Confirm the network name and avoid sensitive transactions on untrusted connections.</p>
-            </article>
-            <article class="knowledge-card">
-              <span>🎭</span><h3>Social engineering</h3>
-              <p>Scammers may pretend to be a trusted person or organisation and pressure you to reveal information or act quickly.</p>
-              <strong>Remember:</strong><p>Pause, verify requests independently and never share passwords or one-time codes.</p>
-            </article>
-            <article class="knowledge-card">
-              <span>🛡️</span><h3>Privacy & account safety</h3>
-              <p>Oversharing personal details or ignoring unusual sign-in alerts can put your identity and accounts at risk.</p>
-              <strong>Remember:</strong><p>Limit what you share, review privacy settings and respond promptly to unexpected login alerts.</p>
-            </article>
+          <p class="illustrative-note">Percentages are illustrative only.</p>
+
+          <div class="progress-track" role="progressbar" aria-label="Illustrative encryption progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="5" id="progress-track">
+            <div id="progress-fill" class="progress-fill" style="width: 5%;"></div>
           </div>
 
-          <div class="quick-check">
-            <strong>Before you start, remember these 3 rules:</strong>
-            <div><span>01</span> Stop and think before clicking or responding.</div>
-            <div><span>02</span> Verify unexpected messages using official channels.</div>
-            <div><span>03</span> Never share passwords or verification codes.</div>
+          <!-- Why ransomware is important -->
+          <div class="importance-box">
+            <h3 class="importance-title">Why ransomware is important</h3>
+            <ul class="importance-list">
+              <li>It locks or encrypts personal and organisational files.</li>
+              <li>It can disrupt schools, hospitals, businesses, and daily services.</li>
+              <li>Attackers demand financial payment to restore access.</li>
+              <li>It spreads through deceptive emails, fake updates, or shared networks.</li>
+            </ul>
           </div>
-          <button class="btn btn-primary start-btn" id="start-btn">I'm ready — start the challenge <span>→</span></button>
         </section>
 
-        <div class="progress-row" id="progress-row" hidden>
-          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-          <span id="progress-label">0% completed</span>
-        </div>
+        <!-- Student Check Card -->
+        <section class="panel check-panel" aria-labelledby="student-check-title">
+          <h2 id="student-check-title" class="check-heading">Student Check</h2>
+          <p class="check-question">What makes ransomware especially disruptive?</p>
 
-        <div class="question-layout" id="question-view" hidden>
-          <div class="scenario-panel">
-            <div class="scenario-icon" id="scenario-icon">✉</div>
-            <span class="category-label" id="category-label">PHISHING</span>
-            <h3 id="question-title">A message that feels urgent</h3>
-            <p id="question-text"></p>
-            <div class="hint-box"><span>💡</span><p><strong>Think about it:</strong> Is the sender genuine? Are they pressuring you to act quickly?</p></div>
+          <div class="quiz-options" role="group" aria-label="Student Check choices">
+            <button type="button" class="quiz-option" data-correct="false">
+              It only displays pop-up advertisements on websites.
+            </button>
+            <button type="button" class="quiz-option" data-correct="true">
+              It locks or encrypts files and demands payment to restore access.
+            </button>
+            <button type="button" class="quiz-option" data-correct="false">
+              It only changes the desktop wallpaper to a blue colour.
+            </button>
           </div>
-          <div class="answer-panel">
-            <h3>What would you do?</h3>
-            <p class="muted small">Select one answer below.</p>
-            <div class="answer-list" id="answer-list"></div>
-            <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
-            <button class="btn btn-primary btn-next" id="next-btn" disabled>Submit answer <span>→</span></button>
-          </div>
-        </div>
 
-        <section class="results-view" id="results-view" hidden>
-          <div class="result-medal" id="result-medal">★</div>
-          <p class="eyebrow">CHALLENGE COMPLETE</p>
-          <h2 id="result-title">Well done!</h2>
-          <p class="muted" id="result-message"></p>
-          <div class="score-grid">
-            <div><strong id="final-score">0/8</strong><span>YOUR SCORE</span></div>
-            <div><strong id="final-percent">0%</strong><span>ACCURACY</span></div>
-            <div><strong id="correct-count">0</strong><span>CORRECT</span></div>
-          </div>
-          <div class="result-note" id="result-note"></div>
-          <button class="btn btn-primary" id="restart-btn">Try again ↻</button>
+          <div id="quiz-feedback" class="quiz-feedback hidden" role="status" aria-live="polite"></div>
         </section>
-      </section>
-
-      <section class="learn-section" id="tips">
-        <div><p class="eyebrow">STAY ONE STEP AHEAD</p><h2>Remember these safety habits</h2></div>
-        <div class="tips-grid">
-          <article class="tip-card"><span>🔗</span><h3>Check before you click</h3><p>Inspect links and sender details before opening unexpected messages.</p></article>
-          <article class="tip-card"><span>🔐</span><h3>Protect your accounts</h3><p>Use unique passwords and enable multi-factor authentication.</p></article>
-          <article class="tip-card"><span>🛡️</span><h3>Keep devices updated</h3><p>Install updates from trusted sources and use reputable security tools.</p></article>
-        </div>
-      </section>
+      </aside>
     </main>
-    <footer><span>CYBER SAFETY LEARNING</span><span>Learn • Identify • Protect</span></footer>
+
+    <footer class="site-footer">
+      Safe classroom simulation &bull; Theme: Ransomware Awareness &bull; Client-side demonstration only.
+    </footer>
   </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
