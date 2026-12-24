@@ -1,35 +1,50 @@
-# Preventing Malware Attacks — Interactive Classroom Demonstration
+# Ransomware: Interactive Cyber Attack Demonstration
 
-**Topic:** *Malware: Malicious software like viruses, worms, and trojans designed to damage or secretly infiltrate computer systems.*
+A safe, client-side classroom web simulation demonstrating how ransomware progresses conceptually from initial delivery through file locking and extortion, built strictly with HTML, CSS, and vanilla JavaScript.
 
-## Overview
-This interactive, browser-based classroom simulation demonstrates **defence-in-depth** against malware—including viruses, worms, and trojans. It helps students explore how layered security controls work together so that if one defence fails, another can detect, contain, or stop the attack.
-
-Everything runs locally in the browser using HTML, CSS, and JavaScript. **No real malware, exploits, scripts, or harmful payloads are included, and no real files or system settings are accessed or changed.**
-
-## Features
-- **Title & Introduction Interface:** Clear topic heading, subtitle, **Key idea** callout box, and quick-action toolbar (**Show Weak Security**, **Apply Recommended Controls**, and **Reset**).
-- **Attack Path and Security Layers:** Four visual stage cards (**1. Delivery & Entry**, **2. Endpoint Execution**, **3. Network Spread**, and **4. System Integrity & Recovery**) linked to toggleable security controls.
-- **Choose the Defences:** Six interactive checkboxes covering email/download/USB controls, patching & hardening, network segmentation, least privilege, antimalware & behaviour monitoring, and offline backups.
-- **Test the Defence:** Evaluates the selected controls and explains where the simulated malware attack is interrupted—or warns if it passes through all four stages.
-- **Security Readiness Sidebar:** Live **Defence Score** (`0%`–`100%`) with blue progress bar, **Defence-in-Depth Principle** explanation and status legend, and an interactive **Student Check** quiz.
+> **Educational Safety Notice:** This demonstration contains no real malware, encryption code, ransom demands, passwords, or network payloads. No real files on your device are accessed or modified.
 
 ## Project Structure
-- `index.html` — Page structure and semantic markup for the demonstration.
-- `styles.css` — Black background, white Arial typography, and shades-of-blue responsive layout.
-- `script.js` — Client-side defence toggles, preset buttons, attack-path testing, Defence Score, and Student Check logic.
-- `README.md` — Project overview, local viewing instructions, and GitHub Pages guide.
 
-## How to View Locally
-Do **not** open `index.html` directly from inside the `.zip` archive viewer, or your browser will load it without `styles.css` and `script.js` (appearing as plain white unstyled text).
-1. Extract all files from this ZIP archive into a single folder.
-2. Confirm `README.md`, `index.html`, `script.js`, and `styles.css` sit together in that same folder.
-3. Double-click `index.html` inside the extracted folder.
+```text
+.
+├── index.html   # Page layout, disclaimer banner, 5-stage stepper, cards, and footer
+├── styles.css   # Black background, white Arial typography, blue theme, responsive layout
+├── script.js    # Interactive 5-stage state machine, file cards, metrics, and Student Check
+└── README.md    # Documentation and usage guide
+```
 
-## How to Publish on GitHub Pages
-1. Create a new public repository on GitHub (for example, `malware-defence-simulator`).
-2. Extract this ZIP file first, then upload all four files (`README.md`, `index.html`, `script.js`, `styles.css`) directly to the **root** of the repository.
-3. Commit the files to the `main` branch.
-4. Go to **Settings → Pages** in your GitHub repository.
-5. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select `main` and `/ (root)`, and click **Save**.
-6. Wait 1–2 minutes for GitHub Pages to build. Your live URL will appear at the top of the Pages settings page.
+## Key Features
+
+- **Five-Stage Walkthrough:** Click any tab in the top progress bar or use **Next Stage →** and **Reset** to step through:
+  1. **Entry** — Initial delivery via phishing emails, malicious attachments, or fake updates.
+  2. **Execution** — Simulated background launch inside the active user session.
+  3. **Discovery** — Scanning placeholder folders for common document and archive types.
+  4. **Encryption** — Visual lock state on four simulated sample file cards (`essay.docx`, `budget.xlsx`, `slides.pptx`, `photos.zip`).
+  5. **Extortion** — Conceptual classroom notice explaining attacker pressure tactics without real demands or payment links.
+- **Visual Flow Nodes:** Four cards (`Entry Point`, `User Computer`, `File System`, and `Ransom Lock`) highlight progressively with a glowing blue border.
+- **System Monitoring Panel:** Displays illustrative `FILES ENCRYPTED` and `SYSTEM ACCESS` percentages, an animated progress bar, and a **Why ransomware is important** summary.
+- **Interactive Student Check:** Includes a multiple-choice awareness question for each stage with immediate educational feedback. Stage 1 features the question: *"What makes ransomware especially disruptive?"*
+- **Use Generative AI Section:** Dedicated disclosure section (kept under 50 words) explaining how Generative AI assisted in creating the webpage.
+
+## Design & Styling Requirements
+
+- **Background:** Solid black (`#000000`)
+- **Typography:** White (`#FFFFFF`) `Arial, Helvetica, sans-serif`
+- **Colour Scheme:** Layered dark navy panels (`#081221`, `#0c1a2e`), crisp blue borders (`#1c3556`, `#5ea3ff`), vibrant blue controls (`#2d6df6`), and soft blue highlights (`#66a6ff`, `#9dc5ff`)
+- **Responsive Layout:** Adapts cleanly across desktop, tablet, and mobile screens with zero external dependencies.
+
+## Use Generative AI
+
+Generative AI assisted in designing this webpage's HTML, CSS, and JavaScript code, drafting the educational explanations for each stage, and creating the Student Check questions. All interactions remain safe client-side simulations with no real malware, network calls, or file access.
+
+## How to Run Locally
+
+1. Unzip the package into a folder.
+2. Double-click `index.html` to open it in any modern web browser (no server, installation, or internet connection required).
+3. Use the stage tabs, **Next Stage →**, **Reset**, and **Student Check** options to explore all five stages.
+
+## Accessibility & Browser Support
+
+- Semantic HTML landmarks (`header`, `nav`, `main`, `section`, `aside`, `footer`) and ARIA attributes (`aria-current`, `aria-live`, `role="progressbar"`).
+- Works in current versions of Chrome, Edge, Firefox, and Safari.

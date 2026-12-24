@@ -3,263 +3,213 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Preventing Malware Attacks — Defence-in-Depth Demonstration</title>
+  <title>Ransomware: Interactive Cyber Attack Demonstration</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="page-wrapper">
-    <!-- Title & Introduction Interface -->
-    <header class="hero-header">
-      <h1>Preventing Malware Attacks: Viruses, Worms &amp; Trojans</h1>
+    <!-- Header -->
+    <header class="site-header">
+      <h1>Ransomware: Interactive Cyber Attack Demonstration</h1>
       <p class="subtitle">
-        Interactive classroom demonstration of defence-in-depth against malicious software designed to damage or secretly infiltrate computer systems.
+        A safe classroom simulation showing how ransomware moves from initial delivery to encrypting files and demanding payment.
       </p>
 
-      <div class="key-idea-box" role="note">
-        <strong>Key idea:</strong> There is no single control that guarantees protection. Strong cybersecurity against malware uses several layers so that if one defence fails, another can detect, contain or stop the attack.
-      </div>
-
-      <div class="quick-actions" role="group" aria-label="Security preset actions">
-        <button type="button" id="btn-weak" class="toolbar-btn">Show Weak Security</button>
-        <button type="button" id="btn-recommended" class="toolbar-btn toolbar-btn-primary">Apply Recommended Controls</button>
-        <button type="button" id="btn-reset" class="toolbar-btn">Reset</button>
+      <div class="disclaimer-banner" role="note" aria-label="Educational simulation disclaimer">
+        <strong>Educational simulation:</strong> This demonstration contains no real malware, encryption code, ransom demands, passwords, or network payloads. No real files on your device are accessed or modified.
       </div>
     </header>
 
-    <!-- Main Two-Column Content Grid -->
+    <!-- Stage Navigation Stepper -->
+    <nav class="stepper" aria-label="Attack stages">
+      <button type="button" class="step-tab active" data-stage="0" aria-current="step">
+        <span class="step-title">1. Entry</span>
+        <span class="step-subtitle">Initial delivery</span>
+      </button>
+      <button type="button" class="step-tab" data-stage="1">
+        <span class="step-title">2. Execution</span>
+        <span class="step-subtitle">Malware launches</span>
+      </button>
+      <button type="button" class="step-tab" data-stage="2">
+        <span class="step-title">3. Discovery</span>
+        <span class="step-subtitle">Scanning files</span>
+      </button>
+      <button type="button" class="step-tab" data-stage="3">
+        <span class="step-title">4. Encryption</span>
+        <span class="step-subtitle">Files locked</span>
+      </button>
+      <button type="button" class="step-tab" data-stage="4">
+        <span class="step-title">5. Extortion</span>
+        <span class="step-subtitle">Payment demand</span>
+      </button>
+    </nav>
+
+    <!-- Main Two-Column Content -->
     <main class="main-grid">
-      <!-- Left Column: Attack Path and Security Layers + Choose the Defences -->
-      <section class="panel left-panel" aria-labelledby="attack-path-heading">
-        <h2 id="attack-path-heading" class="panel-heading">Attack Path and Security Layers</h2>
-        <p class="panel-intro">
-          Turn security controls on or off, then test whether a virus, worm, or trojan attack can progress.
-        </p>
+      <!-- Left Primary Stage Panel -->
+      <section class="panel stage-panel" aria-live="polite">
+        <div class="stage-heading">
+          <h2 id="stageTitle">Stage 1 &mdash; Initial Entry</h2>
+          <p id="stageDescription" class="stage-desc">
+            The ransomware first reaches a computer through a deceptive email, link, or download.
+          </p>
+        </div>
 
-        <!-- 4 Defensive Stage Cards -->
-        <div class="stage-grid" role="group" aria-label="Attack path security layers">
-          <article id="stage-card-1" class="stage-card state-active">
-            <div class="stage-icon" aria-hidden="true">
+        <!-- Four Workflow Nodes -->
+        <div class="nodes-grid" role="list" aria-label="Attack flow nodes">
+          <article class="node-card active" data-node="0" role="listitem">
+            <div class="node-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
               </svg>
             </div>
-            <h3 class="stage-title">1. Delivery &amp; Entry</h3>
-            <p class="stage-desc">
-              Route into a computer via infected downloads, phishing attachments, malicious links, or unknown USB drives.
-            </p>
-            <div class="control-pill" id="pill-stage-1">
-              Email, download &amp; USB filtering
-            </div>
+            <h3>Entry Point</h3>
+            <p>Phishing email, malicious attachment, or fake software download</p>
           </article>
 
-          <article id="stage-card-2" class="stage-card state-active">
-            <div class="stage-icon" aria-hidden="true">
+          <article class="node-card" data-node="1" role="listitem">
+            <div class="node-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2" />
-                <path d="M8 21h8" />
-                <path d="M12 17v4" />
+                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                <path d="M8 20h8M12 16v4"></path>
               </svg>
             </div>
-            <h3 class="stage-title">2. Endpoint Execution</h3>
-            <p class="stage-desc">
-              Operating system, apps, and user permissions where viruses or disguised trojans attempt to launch.
-            </p>
-            <div class="control-pill" id="pill-stage-2">
-              Patching, hardening &amp; least privilege
-            </div>
+            <h3>User Computer</h3>
+            <p>Local operating system running the active user session</p>
           </article>
 
-          <article id="stage-card-3" class="stage-card state-active">
-            <div class="stage-icon" aria-hidden="true">
+          <article class="node-card" data-node="2" role="listitem">
+            <div class="node-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="2" width="6" height="6" rx="1" />
-                <rect x="2" y="16" width="6" height="6" rx="1" />
-                <rect x="16" y="16" width="6" height="6" rx="1" />
-                <path d="M12 8v4" />
-                <path d="M5 16v-2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2" />
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
               </svg>
             </div>
-            <h3 class="stage-title">3. Network Spread</h3>
-            <p class="stage-desc">
-              Connections between computers and shared folders that worms exploit to self-replicate across systems.
-            </p>
-            <div class="control-pill" id="pill-stage-3">
-              Firewall &amp; network segmentation
-            </div>
+            <h3>File System</h3>
+            <p>Documents, spreadsheets, slides, and connected folders</p>
           </article>
 
-          <article id="stage-card-4" class="stage-card state-active">
-            <div class="stage-icon" aria-hidden="true">
+          <article class="node-card" data-node="3" role="listitem">
+            <div class="node-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="m9 12 2 2 4-4" />
+                <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
               </svg>
             </div>
-            <h3 class="stage-title">4. System Integrity &amp; Recovery</h3>
-            <p class="stage-desc">
-              Background monitoring and clean recovery copies that protect against stealth infiltration or system damage.
-            </p>
-            <div class="control-pill" id="pill-stage-4">
-              Behaviour monitoring &amp; offline backups
-            </div>
+            <h3>Ransom Lock</h3>
+            <p>Encrypted files and payment demand screen</p>
           </article>
         </div>
 
-        <p class="progression-line">
-          Potential attack progression: Entry &rarr; Endpoint Execution &rarr; Network Spread &rarr; System Damage / Infiltration
-        </p>
-
-        <!-- Choose the Defences Checklist -->
-        <h2 class="sub-section-heading">Choose the Defences</h2>
-
-        <div class="defences-grid" role="group" aria-label="Security controls">
-          <label class="defence-card is-checked">
-            <input type="checkbox" class="defence-checkbox" id="ctrl-entry" checked />
-            <span class="defence-copy">
-              <span class="defence-title">Filter downloads, emails &amp; USB media</span>
-              <span class="defence-desc">
-                Block suspicious attachments, scan approved removable drives, and avoid unverified software downloads.
-              </span>
-            </span>
-          </label>
-
-          <label class="defence-card is-checked">
-            <input type="checkbox" class="defence-checkbox" id="ctrl-patch" checked />
-            <span class="defence-copy">
-              <span class="defence-title">Patch and harden endpoints</span>
-              <span class="defence-desc">
-                Keep operating systems and apps updated, remove unnecessary services, and apply application controls.
-              </span>
-            </span>
-          </label>
-
-          <label class="defence-card is-checked">
-            <input type="checkbox" class="defence-checkbox" id="ctrl-segment" checked />
-            <span class="defence-copy">
-              <span class="defence-title">Segment networks &amp; enable firewalls</span>
-              <span class="defence-desc">
-                Restrict unnecessary connections between devices and shared drives to slow or stop self-spreading worms.
-              </span>
-            </span>
-          </label>
-
-          <label class="defence-card is-checked">
-            <input type="checkbox" class="defence-checkbox" id="ctrl-privilege" checked />
-            <span class="defence-copy">
-              <span class="defence-title">Use least privilege</span>
-              <span class="defence-desc">
-                Limit administrator rights so disguised trojans and viruses cannot freely alter system files or settings.
-              </span>
-            </span>
-          </label>
-
-          <label class="defence-card is-checked">
-            <input type="checkbox" class="defence-checkbox" id="ctrl-monitor" checked />
-            <span class="defence-copy">
-              <span class="defence-title">Use antimalware &amp; behaviour monitoring</span>
-              <span class="defence-desc">
-                Continuously detect suspicious background activity, hidden infiltration, and unexpected file modifications.
-              </span>
-            </span>
-          </label>
-
-          <label class="defence-card is-checked">
-            <input type="checkbox" class="defence-checkbox" id="ctrl-backup" checked />
-            <span class="defence-copy">
-              <span class="defence-title">Maintain offline backups</span>
-              <span class="defence-desc">
-                Keep verified, disconnected backup copies so damaged systems and lost files can be restored safely.
-              </span>
-            </span>
-          </label>
+        <!-- Simulated Sample Files -->
+        <div class="sub-card files-panel">
+          <div class="files-header">
+            <span class="files-label">SIMULATED SAMPLE FILES</span>
+            <span id="filesCounter" class="status-pill">4 / 4 accessible</span>
+          </div>
+          <div id="filesGrid" class="files-grid">
+            <div class="file-card" data-file="essay.docx">
+              <span class="file-name">essay.docx</span>
+              <span class="file-status">Accessible</span>
+            </div>
+            <div class="file-card" data-file="budget.xlsx">
+              <span class="file-name">budget.xlsx</span>
+              <span class="file-status">Accessible</span>
+            </div>
+            <div class="file-card" data-file="slides.pptx">
+              <span class="file-name">slides.pptx</span>
+              <span class="file-status">Accessible</span>
+            </div>
+            <div class="file-card" data-file="photos.zip">
+              <span class="file-name">photos.zip</span>
+              <span class="file-status">Accessible</span>
+            </div>
+          </div>
         </div>
 
-        <button type="button" id="btn-test" class="test-btn">Test the Defence</button>
+        <!-- Optional Stage Notice (shown on Stage 5 only) -->
+        <div id="extortionNotice" class="extortion-notice" hidden>
+          <h3>Simulated Extortion Screen (Conceptual Example)</h3>
+          <p>
+            In a real incident, attackers display a message pressuring victims to pay for recovery. No payment request, currency address, or real lock screen is shown here.
+          </p>
+        </div>
 
-        <!-- Test Result Output Box -->
-        <div id="test-result" class="test-result hidden" role="status" aria-live="polite">
-          <h3 id="result-title" class="result-title"></h3>
-          <p id="result-body" class="result-body"></p>
+        <!-- Explanation Box -->
+        <div class="sub-card explanation-card">
+          <h3>What is happening?</h3>
+          <p id="explanationText">
+            Phishing emails, fake software updates, and compromised links are common entry points. Users may unknowingly trigger ransomware simply by opening an attachment or running an unverified file.
+          </p>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="controls">
+          <button type="button" id="resetBtn" class="btn btn-secondary">Reset</button>
+          <button type="button" id="nextBtn" class="btn btn-primary">Next Stage &rarr;</button>
         </div>
       </section>
 
-      <!-- Right Column: Security Readiness Sidebar -->
-      <aside class="panel right-panel" aria-labelledby="readiness-heading">
-        <h2 id="readiness-heading" class="panel-heading">Security Readiness</h2>
+      <!-- Right Sidebar Column -->
+      <aside class="sidebar">
+        <!-- System Monitoring Panel -->
+        <section class="panel monitoring-panel" aria-label="System Monitoring">
+          <h2>System Monitoring</h2>
 
-        <!-- Defence Score Card -->
-        <section class="side-card" aria-labelledby="score-label">
-          <span id="score-label" class="score-label">DEFENCE SCORE</span>
-          <div id="score-value" class="score-value">100%</div>
-          <p id="score-status" class="score-status">Strong layered defence</p>
-          <div
-            class="progress-track"
-            role="progressbar"
-            aria-label="Defence score percentage"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="100"
-            id="progress-track"
-          >
-            <div id="progress-fill" class="progress-fill" style="width: 100%;"></div>
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <span class="metric-label">FILES ENCRYPTED</span>
+              <span id="encryptedValue" class="metric-value">0%</span>
+              <span id="encryptedStatus" class="metric-status">Normal</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">SYSTEM ACCESS</span>
+              <span id="accessValue" class="metric-value">100%</span>
+              <span id="accessStatus" class="metric-status">Normal</span>
+            </div>
+          </div>
+
+          <p class="illustrative-note">Percentages are illustrative only.</p>
+          <div class="progress-track" role="progressbar" aria-label="Illustrative attack progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="6" id="progressTrack">
+            <div id="progressFill" class="progress-fill" style="width: 6%;"></div>
+          </div>
+
+          <div class="sub-card importance-card">
+            <h3>Why ransomware is important</h3>
+            <ul>
+              <li>It locks or encrypts personal and organisational files.</li>
+              <li>It can disrupt schools, hospitals, businesses, and daily services.</li>
+              <li>Attackers demand financial payment to restore access.</li>
+              <li>It spreads through deceptive emails, fake updates, or shared networks.</li>
+            </ul>
           </div>
         </section>
 
-        <!-- Defence-in-Depth Principle Card -->
-        <section class="side-card" aria-labelledby="principle-title">
-          <h3 id="principle-title" class="side-card-title">Defence-in-Depth Principle</h3>
-          <p class="principle-text">
-            Even if a virus, worm, or trojan gets past the first control, later controls can still block execution, prevent spread across the network, detect hidden activity, or restore damaged files from clean backups.
+        <!-- Student Check Quiz Card -->
+        <section class="panel quiz-panel" aria-label="Student Check">
+          <span class="quiz-badge">Student Check</span>
+          <p id="quizQuestion" class="quiz-question">
+            What makes ransomware especially disruptive?
           </p>
-
-          <ul class="legend-list" aria-label="Control status legend">
-            <li class="legend-item">
-              <span class="legend-dot dot-active" aria-hidden="true"></span>
-              <span>Defence active / attack interrupted</span>
-            </li>
-            <li class="legend-item">
-              <span class="legend-dot dot-missing" aria-hidden="true"></span>
-              <span>Defence missing / attack can progress</span>
-            </li>
-          </ul>
-        </section>
-
-        <!-- Student Check Card -->
-        <section class="side-card" aria-labelledby="check-title">
-          <h3 id="check-title" class="side-card-title">Student Check</h3>
-          <p class="check-question">
-            Which strategy is strongest against malware such as viruses, worms, and trojans?
-          </p>
-
-          <div class="quiz-options" role="group" aria-label="Student Check choices">
-            <button type="button" class="quiz-option" data-correct="false">
-              Rely only on a single antivirus scan and ignore updates.
-            </button>
-            <button type="button" class="quiz-option" data-correct="false">
-              Disable firewalls and run every account as administrator.
-            </button>
-            <button type="button" class="quiz-option" data-correct="true">
-              Use multiple security layers across entry filtering, patching, network segmentation, monitoring, and offline backups.
-            </button>
+          <div id="quizOptions" class="quiz-options" role="group" aria-label="Quiz options">
+            <!-- Populated by script.js -->
           </div>
-
-          <div id="quiz-feedback" class="quiz-feedback hidden" role="status" aria-live="polite"></div>
-        </section>
-
-        <!-- Use of Generative AI Card -->
-        <section class="side-card" aria-labelledby="genai-title">
-          <h3 id="genai-title" class="side-card-title">Use of Generative AI</h3>
-          <p class="genai-text">
-            Generative AI (Gemini) was used to generate the HTML, CSS, JavaScript, and README files as a downloadable ZIP for this safe malware prevention simulation, which was uploaded to GitHub Pages.
-          </p>
+          <p id="quizFeedback" class="quiz-feedback" aria-live="polite" hidden></p>
         </section>
       </aside>
     </main>
 
-    <!-- Bottom Disclaimer -->
+    <!-- Use Generative AI Section (under 50 words) -->
+    <section class="panel genai-section" aria-labelledby="genaiHeading">
+      <h2 id="genaiHeading">Use Generative AI</h2>
+      <p>
+        Generative AI assisted in designing this webpage's HTML, CSS, and JavaScript code, drafting the educational explanations for each stage, and creating the Student Check questions. All interactions remain safe client-side simulations with no real malware, network calls, or file access.
+      </p>
+    </section>
+
+    <!-- Footer -->
     <footer class="site-footer">
-      Educational simulation only. The controls shown are high-level defensive concepts against malware (viruses, worms, and trojans) and do not replace a formal cybersecurity risk assessment or organisational security programme.
+      <p>Safe classroom simulation &bull; Theme: Ransomware Awareness &bull; Client-side demonstration only.</p>
     </footer>
   </div>
 
