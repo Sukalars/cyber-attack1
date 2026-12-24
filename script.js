@@ -1,241 +1,249 @@
 /* =========================================================
-   Ransomware: Interactive Cyber Attack Demonstration
+   Preventing Malware Attacks — Defence-in-Depth Simulator
    Client-side classroom simulation only. No real files affected.
    ========================================================= */
 
 (function () {
   "use strict";
 
-  const SAMPLE_FILES = [
-    "essay.docx",
-    "budget.xlsx",
-    "slides.pptx",
-    "photos.zip"
+  // Top preset buttons
+  const btnWeak = document.getElementById("btn-weak");
+  const btnRecommended = document.getElementById("btn-recommended");
+  const btnReset = document.getElementById("btn-reset");
+
+  // Defence checkboxes mapped across the 4 stages
+  const ctrlEntry = document.getElementById("ctrl-entry");
+  const ctrlPatch = document.getElementById("ctrl-patch");
+  const ctrlSegment = document.getElementById("ctrl-segment");
+  const ctrlPrivilege = document.getElementById("ctrl-privilege");
+  const ctrlMonitor = document.getElementById("ctrl-monitor");
+  const ctrlBackup = document.getElementById("ctrl-backup");
+
+  const allCheckboxes = [
+    ctrlEntry,
+    ctrlPatch,
+    ctrlSegment,
+    ctrlPrivilege,
+    ctrlMonitor,
+    ctrlBackup
   ];
 
-  const STAGES = [
-    {
-      heading: "Stage 1 — Initial Entry",
-      intro: "The ransomware first reaches a computer through a deceptive email, link, or download.",
-      activeCards: [0],
-      encryptedPct: "0%",
-      encryptedSub: "Normal",
-      accessPct: "100%",
-      accessSub: "Normal",
-      progress: 6,
-      fileState: "normal",
-      vaultText: "4 / 4 accessible",
-      lessonTitle: "What is happening?",
-      lessonBody:
-        "Phishing emails, fake software updates, and compromised links are common entry points. Users may unknowingly trigger ransomware simply by opening an attachment or running an unverified file.",
-      showRansomNote: false
-    },
-    {
-      heading: "Stage 2 — Execution",
-      intro: "Once opened, the malicious program runs in the background inside the user's computer.",
-      activeCards: [0, 1],
-      encryptedPct: "10%",
-      encryptedSub: "Starting",
-      accessPct: "95%",
-      accessSub: "Normal",
-      progress: 18,
-      fileState: "normal",
-      vaultText: "4 / 4 accessible",
-      lessonTitle: "What is happening?",
-      lessonBody:
-        "The malware launches with the active user's permissions and prepares to locate valuable data. At this stage, the desktop can still look completely normal while background activity begins.",
-      showRansomNote: false
-    },
-    {
-      heading: "Stage 3 — File Discovery",
-      intro: "The malware scans the device for personal documents, spreadsheets, slides, and connected folders.",
-      activeCards: [0, 1, 2],
-      encryptedPct: "35%",
-      encryptedSub: "Targeting",
-      accessPct: "70%",
-      accessSub: "Slowing down",
-      progress: 42,
-      fileState: "scanning",
-      vaultText: "Scanning 4 files...",
-      lessonTitle: "What is happening?",
-      lessonBody:
-        "Ransomware searches local drives and reachable shared folders to identify high-value files—such as assignments, work records, and project archives—before locking them.",
-      showRansomNote: false
-    },
-    {
-      heading: "Stage 4 — File Encryption",
-      intro: "Target files are scrambled or locked so they can no longer be opened normally.",
-      activeCards: [0, 1, 2, 3],
-      encryptedPct: "100%",
-      encryptedSub: "All files locked",
-      accessPct: "15%",
-      accessSub: "Restricted",
-      progress: 92,
-      fileState: "locked",
-      vaultText: "0 / 4 accessible",
-      lessonTitle: "What is happening?",
-      lessonBody:
-        "The ransomware replaces readable documents with locked versions (simulated here with a .locked extension). Without the matching decryption key, the original contents cannot be opened.",
-      showRansomNote: false
-    },
-    {
-      heading: "Stage 5 — Ransom Demand",
-      intro: "A notice appears warning that files are locked and demanding payment to restore access.",
-      activeCards: [0, 1, 2, 3],
-      encryptedPct: "100%",
-      encryptedSub: "Locked",
-      accessPct: "0%",
-      accessSub: "Ransom screen",
-      progress: 100,
-      fileState: "locked",
-      vaultText: "0 / 4 accessible (Locked)",
-      lessonTitle: "The key lesson:",
-      lessonBody:
-        "Ransomware combines file encryption with urgency—such as countdown timers and threats—to pressure victims into paying. Even if a payment is sent, regaining access is never guaranteed.",
-      showRansomNote: true
-    }
+  // Stage cards & status pills
+  const stageCards = [
+    document.getElementById("stage-card-1"),
+    document.getElementById("stage-card-2"),
+    document.getElementById("stage-card-3"),
+    document.getElementById("stage-card-4")
   ];
 
-  let currentStage = 0;
-  let timerId = null;
-  let remainingSeconds = 72 * 3600 - 1;
+  const pillStage1 = document.getElementById("pill-stage-1");
+  const pillStage2 = document.getElementById("pill-stage-2");
+  const pillStage3 = document.getElementById("pill-stage-3");
+  const pillStage4 = document.getElementById("pill-stage-4");
 
-  // DOM References
-  const stageTabs = document.querySelectorAll(".stage-tab");
-  const flowCards = document.querySelectorAll(".flow-card");
-  const stageHeading = document.getElementById("stage-heading");
-  const stageIntro = document.getElementById("stage-intro");
-  const fileGrid = document.getElementById("file-grid");
-  const vaultStatusText = document.getElementById("vault-status-text");
-  const ransomPreview = document.getElementById("ransom-preview");
-  const mockTimer = document.getElementById("mock-timer");
-  const lessonTitle = document.getElementById("lesson-title");
-  const lessonBody = document.getElementById("lesson-body");
-
-  const metricEncrypted = document.getElementById("metric-encrypted");
-  const metricEncryptedSub = document.getElementById("metric-encrypted-sub");
-  const metricAccess = document.getElementById("metric-access");
-  const metricAccessSub = document.getElementById("metric-access-sub");
+  // Security Readiness score elements
+  const scoreValue = document.getElementById("score-value");
+  const scoreStatus = document.getElementById("score-status");
   const progressTrack = document.getElementById("progress-track");
   const progressFill = document.getElementById("progress-fill");
 
-  const btnReset = document.getElementById("btn-reset");
-  const btnNext = document.getElementById("btn-next");
+  // Test button & result box
+  const btnTest = document.getElementById("btn-test");
+  const testResult = document.getElementById("test-result");
+  const resultTitle = document.getElementById("result-title");
+  const resultBody = document.getElementById("result-body");
 
+  // Student Check quiz elements
   const quizOptions = document.querySelectorAll(".quiz-option");
   const quizFeedback = document.getElementById("quiz-feedback");
 
-  function formatTimer(totalSec) {
-    const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-    const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-    const secs = String(totalSec % 60).padStart(2, "0");
-    return hrs + ":" + mins + ":" + secs;
+  function setStageVisual(cardEl, stateClass) {
+    cardEl.classList.remove("state-active", "state-partial", "state-missing", "is-interrupted");
+    cardEl.classList.add(stateClass);
   }
 
-  function stopMockTimer() {
-    if (timerId !== null) {
-      clearInterval(timerId);
-      timerId = null;
+  function getScoreLabel(score) {
+    if (score === 100) {
+      return "Strong layered defence";
     }
+    if (score >= 67) {
+      return "Good layered defence (some gaps)";
+    }
+    if (score >= 33) {
+      return "Partial defence — elevated risk";
+    }
+    if (score > 0) {
+      return "Minimal defence — high risk";
+    }
+    return "No active defences";
   }
 
-  function startMockTimer() {
-    stopMockTimer();
-    remainingSeconds = 72 * 3600 - 1;
-    mockTimer.textContent = formatTimer(remainingSeconds);
-
-    timerId = setInterval(function () {
-      if (remainingSeconds > 0) {
-        remainingSeconds -= 1;
-        mockTimer.textContent = formatTimer(remainingSeconds);
-      }
-    }, 1000);
-  }
-
-  function renderSampleFiles(fileState) {
-    fileGrid.innerHTML = "";
-
-    SAMPLE_FILES.forEach(function (filename) {
-      const chip = document.createElement("div");
-      chip.className = "file-chip";
-
-      const nameEl = document.createElement("span");
-      nameEl.className = "file-chip-name";
-
-      const stateEl = document.createElement("span");
-      stateEl.className = "file-chip-state";
-
-      if (fileState === "scanning") {
-        chip.classList.add("scanning");
-        nameEl.textContent = filename;
-        stateEl.textContent = "Scanning...";
-      } else if (fileState === "locked") {
-        chip.classList.add("locked");
-        nameEl.textContent = filename + ".locked";
-        stateEl.textContent = "Encrypted (mock)";
-      } else {
-        nameEl.textContent = filename;
-        stateEl.textContent = "Accessible";
-      }
-
-      chip.appendChild(nameEl);
-      chip.appendChild(stateEl);
-      fileGrid.appendChild(chip);
-    });
-  }
-
-  function renderStage(index) {
-    currentStage = Math.max(0, Math.min(STAGES.length - 1, index));
-    const data = STAGES[currentStage];
-
-    // Update tabs
-    stageTabs.forEach(function (tab, i) {
-      const isCurrent = i === currentStage;
-      tab.classList.toggle("active", isCurrent);
-      if (isCurrent) {
-        tab.setAttribute("aria-current", "step");
-      } else {
-        tab.removeAttribute("aria-current");
+  function updateInterface() {
+    // Sync defence card highlight with checkbox state
+    allCheckboxes.forEach(function (box) {
+      const parentCard = box.closest(".defence-card");
+      if (parentCard) {
+        parentCard.classList.toggle("is-checked", box.checked);
       }
     });
 
-    // Update flow cards
-    flowCards.forEach(function (card, i) {
-      card.classList.toggle("active", data.activeCards.indexOf(i) !== -1);
-    });
+    // Calculate Defence Score
+    const activeCount = allCheckboxes.filter(function (box) {
+      return box.checked;
+    }).length;
+    const score = Math.round((activeCount / allCheckboxes.length) * 100);
 
-    // Update left stage text & lesson
-    stageHeading.textContent = data.heading;
-    stageIntro.textContent = data.intro;
-    lessonTitle.textContent = data.lessonTitle;
-    lessonBody.textContent = data.lessonBody;
+    scoreValue.textContent = score + "%";
+    scoreStatus.textContent = getScoreLabel(score);
+    progressFill.style.width = score + "%";
+    progressTrack.setAttribute("aria-valuenow", String(score));
 
-    // Update sample files & ransom preview
-    vaultStatusText.textContent = data.vaultText;
-    renderSampleFiles(data.fileState);
-
-    if (data.showRansomNote) {
-      ransomPreview.classList.remove("hidden");
-      startMockTimer();
+    // Stage 1: Delivery & Entry (ctrlEntry)
+    if (ctrlEntry.checked) {
+      setStageVisual(stageCards[0], "state-active");
+      pillStage1.textContent = "Email, download & USB filtering";
     } else {
-      ransomPreview.classList.add("hidden");
-      stopMockTimer();
+      setStageVisual(stageCards[0], "state-missing");
+      pillStage1.textContent = "Entry filtering missing";
     }
 
-    // Update right monitoring metrics
-    metricEncrypted.textContent = data.encryptedPct;
-    metricEncryptedSub.textContent = data.encryptedSub;
-    metricAccess.textContent = data.accessPct;
-    metricAccessSub.textContent = data.accessSub;
-    progressFill.style.width = data.progress + "%";
-    progressTrack.setAttribute("aria-valuenow", String(data.progress));
-
-    // Update Next / Restart button label
-    if (currentStage === STAGES.length - 1) {
-      btnNext.innerHTML = "Restart &#8635;";
+    // Stage 2: Endpoint Execution (ctrlPatch + ctrlPrivilege)
+    const stage2Count = (ctrlPatch.checked ? 1 : 0) + (ctrlPrivilege.checked ? 1 : 0);
+    if (stage2Count === 2) {
+      setStageVisual(stageCards[1], "state-active");
+      pillStage2.textContent = "Patching, hardening & least privilege";
+    } else if (stage2Count === 1) {
+      setStageVisual(stageCards[1], "state-partial");
+      pillStage2.textContent = ctrlPatch.checked
+        ? "Patching active (least privilege off)"
+        : "Least privilege active (patching off)";
     } else {
-      btnNext.innerHTML = "Next Stage &rarr;";
+      setStageVisual(stageCards[1], "state-missing");
+      pillStage2.textContent = "Endpoint controls missing";
     }
+
+    // Stage 3: Network Spread (ctrlSegment)
+    if (ctrlSegment.checked) {
+      setStageVisual(stageCards[2], "state-active");
+      pillStage3.textContent = "Firewall & network segmentation";
+    } else {
+      setStageVisual(stageCards[2], "state-missing");
+      pillStage3.textContent = "Segmentation missing";
+    }
+
+    // Stage 4: System Integrity & Recovery (ctrlMonitor + ctrlBackup)
+    const stage4Count = (ctrlMonitor.checked ? 1 : 0) + (ctrlBackup.checked ? 1 : 0);
+    if (stage4Count === 2) {
+      setStageVisual(stageCards[3], "state-active");
+      pillStage4.textContent = "Behaviour monitoring & offline backups";
+    } else if (stage4Count === 1) {
+      setStageVisual(stageCards[3], "state-partial");
+      pillStage4.textContent = ctrlMonitor.checked
+        ? "Monitoring active (offline backup off)"
+        : "Offline backup active (monitoring off)";
+    } else {
+      setStageVisual(stageCards[3], "state-missing");
+      pillStage4.textContent = "Monitoring & backups missing";
+    }
+  }
+
+  function runDefenceTest() {
+    updateInterface();
+    testResult.classList.remove("hidden", "result-breach");
+
+    // Stage 1 stops the attack
+    if (ctrlEntry.checked) {
+      stageCards[0].classList.add("is-interrupted");
+      resultTitle.textContent = "Attack interrupted at Stage 1.";
+      resultBody.textContent =
+        "Email, download, and removable-media filtering prevents or greatly reduces the chance that viruses, worms, or trojans enter the computer. Other security layers should still remain active because no single control is perfect.";
+      return;
+    }
+
+    // Stage 2 stops execution
+    if (ctrlPatch.checked || ctrlPrivilege.checked) {
+      stageCards[1].classList.add("is-interrupted");
+      const activeList = [];
+      if (ctrlPatch.checked) activeList.push("endpoint patching and hardening");
+      if (ctrlPrivilege.checked) activeList.push("least-privilege permissions");
+
+      resultTitle.textContent = "Attack passed Stage 1, interrupted at Stage 2.";
+      resultBody.textContent =
+        "With entry filtering disabled, the malicious file reached the device—but " +
+        activeList.join(" and ") +
+        " blocked or limited viruses and disguised trojans from executing with full system access.";
+      return;
+    }
+
+    // Stage 3 stops network spread
+    if (ctrlSegment.checked) {
+      stageCards[2].classList.add("is-interrupted");
+      resultTitle.textContent = "Attack passed Stages 1–2, interrupted at Stage 3.";
+      resultBody.textContent =
+        "The malware executed on the initial device, but firewalls and network segmentation blocked self-spreading worms from moving laterally to other computers and shared folders.";
+      return;
+    }
+
+    // Stage 4 detects infiltration or recovers from damage
+    if (ctrlMonitor.checked || ctrlBackup.checked) {
+      stageCards[3].classList.add("is-interrupted");
+      let detail = "";
+      if (ctrlMonitor.checked && ctrlBackup.checked) {
+        detail =
+          "Antimalware and behaviour monitoring detected suspicious activity to stop silent infiltration, while offline backups ensure damaged files and systems can be restored safely.";
+      } else if (ctrlMonitor.checked) {
+        detail =
+          "Antimalware and behaviour monitoring flagged abnormal background processes and halted further damage. Adding offline backups provides a clean recovery path if files were already altered.";
+      } else {
+        detail =
+          "Without live monitoring, hidden malware could operate unnoticed—however, verified offline backups let you restore clean systems and data after removing the threat.";
+      }
+
+      resultTitle.textContent = "Attack passed Stages 1–3, contained at Stage 4.";
+      resultBody.textContent = detail;
+      return;
+    }
+
+    // All controls disabled
+    testResult.classList.add("result-breach");
+    resultTitle.textContent = "Attack progressed through all 4 stages.";
+    resultBody.textContent =
+      "Because all security controls are turned off, simulated malware could enter via email, downloads, or USB drives, execute with full privileges, spread across the network as a worm, and damage or secretly infiltrate the system with no clean backup for recovery.";
+  }
+
+  function applyWeakSecurity() {
+    allCheckboxes.forEach(function (box) {
+      box.checked = false;
+    });
+    runDefenceTest();
+  }
+
+  function applyRecommendedControls() {
+    allCheckboxes.forEach(function (box) {
+      box.checked = true;
+    });
+    updateInterface();
+    if (!testResult.classList.contains("hidden")) {
+      runDefenceTest();
+    }
+  }
+
+  function resetSimulation() {
+    allCheckboxes.forEach(function (box) {
+      box.checked = true;
+    });
+    testResult.classList.add("hidden");
+    testResult.classList.remove("result-breach");
+    resultTitle.textContent = "";
+    resultBody.textContent = "";
+
+    quizOptions.forEach(function (opt) {
+      opt.classList.remove("selected-correct", "selected-wrong");
+    });
+    quizFeedback.classList.add("hidden");
+    quizFeedback.textContent = "";
+
+    updateInterface();
   }
 
   function handleStudentCheck(button) {
@@ -250,47 +258,36 @@
     if (isCorrect) {
       button.classList.add("selected-correct");
       quizFeedback.innerHTML =
-        "<strong>Correct!</strong> Ransomware locks or encrypts a victim&rsquo;s files and demands a financial payment to restore access.";
+        "<strong>Correct!</strong> Defence-in-depth combines multiple layers so that if one control fails, later layers can block viruses, contain worms, detect trojans, or restore damaged systems.";
     } else {
       button.classList.add("selected-wrong");
       quizFeedback.innerHTML =
-        "<strong>Not quite — try again.</strong> Focus on how ransomware blocks access to files and uses extortion.";
+        "<strong>Not quite — try again.</strong> Consider why relying on a single defence or removing controls leaves systems open to infiltration and damage.";
     }
   }
 
   // Event listeners
-  stageTabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      const target = Number(tab.getAttribute("data-stage"));
-      renderStage(target);
+  btnWeak.addEventListener("click", applyWeakSecurity);
+  btnRecommended.addEventListener("click", applyRecommendedControls);
+  btnReset.addEventListener("click", resetSimulation);
+
+  allCheckboxes.forEach(function (box) {
+    box.addEventListener("change", function () {
+      updateInterface();
+      if (!testResult.classList.contains("hidden")) {
+        runDefenceTest();
+      }
     });
   });
 
-  flowCards.forEach(function (card) {
-    card.addEventListener("click", function () {
-      const target = Number(card.getAttribute("data-jump"));
-      renderStage(target);
+  btnTest.addEventListener("click", runDefenceTest);
+
+  quizOptions.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      handleStudentCheck(btn);
     });
   });
 
-  btnReset.addEventListener("click", function () {
-    renderStage(0);
-  });
-
-  btnNext.addEventListener("click", function () {
-    if (currentStage === STAGES.length - 1) {
-      renderStage(0);
-    } else {
-      renderStage(currentStage + 1);
-    }
-  });
-
-  quizOptions.forEach(function (button) {
-    button.addEventListener("click", function () {
-      handleStudentCheck(button);
-    });
-  });
-
-  // Initialize Stage 1
-  renderStage(0);
+  // Initial state
+  updateInterface();
 })();

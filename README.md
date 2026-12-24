@@ -1,37 +1,35 @@
-# Ransomware: Interactive Cyber Attack Demonstration
+# Preventing Malware Attacks — Interactive Classroom Demonstration
 
-**Theme:** *Ransomware: A form of malware that locks or encrypts files, demanding a financial payment to restore access.*
+**Topic:** *Malware: Malicious software like viruses, worms, and trojans designed to damage or secretly infiltrate computer systems.*
 
 ## Overview
-This interactive web application is a **safe, browser-based classroom simulation** showing how a ransomware attack progresses step by step—from initial delivery to file encryption and payment demand.
+This interactive, browser-based classroom simulation demonstrates **defence-in-depth** against malware—including viruses, worms, and trojans. It helps students explore how layered security controls work together so that if one defence fails, another can detect, contain, or stop the attack.
 
-It runs completely inside the browser using HTML, CSS, and JavaScript. **No real malware, encryption code, ransom demands, passwords, or network payloads are included, and no real files are ever accessed or changed.**
+Everything runs locally in the browser using HTML, CSS, and JavaScript. **No real malware, exploits, scripts, or harmful payloads are included, and no real files or system settings are accessed or changed.**
 
 ## Features
-- **5-Stage Interactive Progression:** Step through **1. Entry**, **2. Execution**, **3. Discovery**, **4. Encryption**, and **5. Extortion** using the top navigation tabs, the flow cards, or the **Reset** / **Next Stage →** / **Restart ↻** buttons.
-- **Visual Attack Flow:** Four interactive cards illustrate how an attack moves from **Entry Point** → **User Computer** → **File System** → **Ransom Lock**.
-- **Simulated File Status Strip:** Shows sample documents transitioning from accessible to scanned and locked (`.locked`) purely as mock text in the browser.
-- **System Monitoring Panel:** Displays illustrative percentages for encrypted files and system access alongside a blue progress bar and **Why ransomware is important** summary points.
-- **Student Check:** Interactive multiple-choice check matching the classroom demonstration template, with instant visual feedback.
+- **Title & Introduction Interface:** Clear topic heading, subtitle, **Key idea** callout box, and quick-action toolbar (**Show Weak Security**, **Apply Recommended Controls**, and **Reset**).
+- **Attack Path and Security Layers:** Four visual stage cards (**1. Delivery & Entry**, **2. Endpoint Execution**, **3. Network Spread**, and **4. System Integrity & Recovery**) linked to toggleable security controls.
+- **Choose the Defences:** Six interactive checkboxes covering email/download/USB controls, patching & hardening, network segmentation, least privilege, antimalware & behaviour monitoring, and offline backups.
+- **Test the Defence:** Evaluates the selected controls and explains where the simulated malware attack is interrupted—or warns if it passes through all four stages.
+- **Security Readiness Sidebar:** Live **Defence Score** (`0%`–`100%`) with blue progress bar, **Defence-in-Depth Principle** explanation and status legend, and an interactive **Student Check** quiz.
 
 ## Project Structure
-- `index.html` — Main HTML structure for the 5-stage classroom demonstration.
-- `styles.css` — Black background, white Arial typography, and shades-of-blue responsive styling.
-- `script.js` — Client-side stage controller, monitoring updates, simulated file states, and Student Check logic.
-- `README.md` — Overview, local viewing instructions, and GitHub Pages publishing guide.
+- `index.html` — Page structure and semantic markup for the demonstration.
+- `styles.css` — Black background, white Arial typography, and shades-of-blue responsive layout.
+- `script.js` — Client-side defence toggles, preset buttons, attack-path testing, Defence Score, and Student Check logic.
+- `README.md` — Project overview, local viewing instructions, and GitHub Pages guide.
 
-## Important: Viewing Locally
-If you double-click `index.html` **directly inside the `.zip` viewer**, Windows/macOS opens only `index.html` in a temporary folder without `styles.css` or `script.js`, making the page appear plain white with no layout.
-
-To view the full styled simulation on your computer:
-1. Right-click `ransomware-classroom-simulator.zip` and choose **Extract All...** (Windows) or double-click the `.zip` to extract the folder (macOS).
-2. Open the extracted folder and make sure all four files (`index.html`, `styles.css`, `script.js`, `README.md`) sit together in the **same folder**.
-3. Double-click `index.html` in that extracted folder.
+## How to View Locally
+Do **not** open `index.html` directly from inside the `.zip` archive viewer, or your browser will load it without `styles.css` and `script.js` (appearing as plain white unstyled text).
+1. Extract all files from this ZIP archive into a single folder.
+2. Confirm `README.md`, `index.html`, `script.js`, and `styles.css` sit together in that same folder.
+3. Double-click `index.html` inside the extracted folder.
 
 ## How to Publish on GitHub Pages
-1. Create a new public repository on GitHub (for example, `ransomware-simulation`).
-2. Extract this ZIP file first, then upload all four files (`README.md`, `index.html`, `script.js`, `styles.css`) directly to the **root** of your repository (not inside a zip file).
+1. Create a new public repository on GitHub (for example, `malware-defence-simulator`).
+2. Extract this ZIP file first, then upload all four files (`README.md`, `index.html`, `script.js`, `styles.css`) directly to the **root** of the repository.
 3. Commit the files to the `main` branch.
-4. Go to **Settings → Pages** in the repository.
-5. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, and click **Save**.
-6. Wait 1–2 minutes for GitHub Pages to publish. Your live URL will appear at the top of the Pages settings page (for example: `https://<your-username>.github.io/<repo-name>/`).
+4. Go to **Settings → Pages** in your GitHub repository.
+5. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select `main` and `/ (root)`, and click **Save**.
+6. Wait 1–2 minutes for GitHub Pages to build. Your live URL will appear at the top of the Pages settings page.
