@@ -13,13 +13,12 @@
       encryptedStatus: "Normal",
       systemAccess: "100%",
       accessStatus: "Normal",
-      progress: 6,
+      progress: 5,
       counterText: "4 / 4 accessible",
       fileStates: ["Accessible", "Accessible", "Accessible", "Accessible"],
       fileClass: "",
       explanation:
         "Phishing emails, fake software updates, and compromised links are common entry points. Users may unknowingly trigger ransomware simply by opening an attachment or running an unverified file.",
-      showExtortionNotice: false,
       quiz: {
         question: "What makes ransomware especially disruptive?",
         options: [
@@ -36,98 +35,91 @@
     },
     {
       title: "Stage 2 — Execution",
-      description:
-        "After the deceptive file or link is opened, the simulated malicious programme begins running in the background.",
+      description: "Malware launches within the active user session.",
       activeNode: 1,
       filesEncrypted: "0%",
-      encryptedStatus: "Monitoring",
+      encryptedStatus: "Normal",
       systemAccess: "95%",
-      accessStatus: "Active session",
+      accessStatus: "Active",
       progress: 26,
       counterText: "4 / 4 accessible",
       fileStates: ["Accessible", "Accessible", "Accessible", "Accessible"],
       fileClass: "",
       explanation:
-        "At this stage, a hidden process launches inside the user session without obvious warning. It checks basic system settings and prepares to locate folders while the computer still appears normal.",
-      showExtortionNotice: false,
+        "Malware launches in the background after the entry file is opened.",
       quiz: {
-        question: "Why might a user not notice ransomware immediately during execution?",
+        question: "What makes ransomware especially disruptive?",
         options: [
-          "It always turns off the monitor straight away.",
-          "It can run quietly in the background while the system appears normal.",
-          "It asks for permission with a clear security warning first."
+          "It only displays pop-up advertisements on websites.",
+          "It locks or encrypts files and demands payment to restore access.",
+          "It only changes the desktop wallpaper to a blue colour."
         ],
         correctIndex: 1,
         correctFeedback:
-          "Correct. Ransomware often operates quietly in the background at launch so users do not realise anything is wrong yet.",
+          "Correct. Ransomware disrupts individuals and organisations by locking important files and pressuring victims to pay for recovery.",
         incorrectFeedback:
-          "Not quite. During execution, ransomware typically hides in the background while normal desktop activity continues."
+          "Not quite. Unlike simple pop-ups or visual tweaks, ransomware locks or encrypts files and demands payment to restore access."
       }
     },
     {
       title: "Stage 3 — Discovery",
-      description:
-        "The simulation scans folders and connected storage for documents, spreadsheets, slides, and archives.",
+      description: "Scanning files across documents, spreadsheets, slides, and connected folders.",
       activeNode: 2,
       filesEncrypted: "0%",
       encryptedStatus: "Scanning",
       systemAccess: "80%",
-      accessStatus: "High activity",
+      accessStatus: "Scanning",
       progress: 52,
-      counterText: "4 / 4 targeted",
-      fileStates: ["Scanning...", "Scanning...", "Scanning...", "Scanning..."],
+      counterText: "4 / 4 scanning",
+      fileStates: ["Scanning", "Scanning", "Scanning", "Scanning"],
       fileClass: "scanning",
       explanation:
-        "Before locking anything, ransomware locates valuable file types such as .docx, .xlsx, .pptx, and .zip. Connected drives and synced folders may also be checked to widen the impact.",
-      showExtortionNotice: false,
+        "Scanning files identifies target documents, spreadsheets, slides, and archives.",
       quiz: {
-        question: "Why is file discovery simulated before encryption?",
+        question: "What makes ransomware especially disruptive?",
         options: [
-          "To show how malware identifies important files and folders to target.",
-          "To sort the user's documents alphabetically for backup.",
-          "To improve the computer's internet download speed."
+          "It only displays pop-up advertisements on websites.",
+          "It locks or encrypts files and demands payment to restore access.",
+          "It only changes the desktop wallpaper to a blue colour."
         ],
-        correctIndex: 0,
+        correctIndex: 1,
         correctFeedback:
-          "Correct. Discovery illustrates how attackers find target documents, spreadsheets, and shared folders before locking them.",
+          "Correct. Ransomware disrupts individuals and organisations by locking important files and pressuring victims to pay for recovery.",
         incorrectFeedback:
-          "Not quite. Ransomware scans folders specifically to locate valuable files and connected storage prior to encryption."
+          "Not quite. Unlike simple pop-ups or visual tweaks, ransomware locks or encrypts files and demands payment to restore access."
       }
     },
     {
       title: "Stage 4 — Encryption",
-      description:
-        "Simulated sample files switch to a locked state to illustrate loss of normal file access.",
+      description: "Files locked (illustrative simulation only).",
       activeNode: 3,
       filesEncrypted: "100%",
-      encryptedStatus: "Sample files locked",
+      encryptedStatus: "Locked",
       systemAccess: "25%",
       accessStatus: "Restricted",
       progress: 80,
       counterText: "0 / 4 accessible",
-      fileStates: ["Locked (demo)", "Locked (demo)", "Locked (demo)", "Locked (demo)"],
+      fileStates: ["Locked", "Locked", "Locked", "Locked"],
       fileClass: "locked",
       explanation:
-        "In a real attack, encryption scrambles file contents using keys controlled by the attacker. This classroom demo only updates visual labels on placeholder cards—no real files are changed.",
-      showExtortionNotice: false,
+        "Files locked visually on placeholder cards only. No real files on your device are accessed or modified.",
       quiz: {
-        question: "What is the safest way to recover data after a ransomware encryption event?",
+        question: "What makes ransomware especially disruptive?",
         options: [
-          "Forward the suspicious attachment to colleagues to check it.",
-          "Restore clean copies from verified offline or isolated backups.",
-          "Turn off all security updates permanently."
+          "It only displays pop-up advertisements on websites.",
+          "It locks or encrypts files and demands payment to restore access.",
+          "It only changes the desktop wallpaper to a blue colour."
         ],
         correctIndex: 1,
         correctFeedback:
-          "Correct. Maintaining tested, offline or isolated backups enables organisations to recover without relying on attackers.",
+          "Correct. Ransomware disrupts individuals and organisations by locking important files and pressuring victims to pay for recovery.",
         incorrectFeedback:
-          "Not quite. Verified offline or isolated backups provide the safest recovery path after an incident."
+          "Not quite. Unlike simple pop-ups or visual tweaks, ransomware locks or encrypts files and demands payment to restore access."
       }
     },
     {
       title: "Stage 5 — Extortion",
-      description:
-        "Attackers reveal a payment message pressuring victims to pay in exchange for restoring access.",
+      description: "Payment demand stage (illustrative simulation only).",
       activeNode: 3,
       filesEncrypted: "100%",
       encryptedStatus: "Locked",
@@ -135,23 +127,22 @@
       accessStatus: "Disrupted",
       progress: 100,
       counterText: "0 / 4 accessible",
-      fileStates: ["Unavailable (demo)", "Unavailable (demo)", "Unavailable (demo)", "Unavailable (demo)"],
+      fileStates: ["Locked", "Locked", "Locked", "Locked"],
       fileClass: "locked",
       explanation:
-        "Extortion messages create urgency and fear. Security agencies generally advise isolating affected devices, reporting the incident, and restoring from trusted backups rather than paying demands.",
-      showExtortionNotice: true,
+        "Payment demand stage represented conceptually. This demonstration contains no real ransom demands or network payloads.",
       quiz: {
-        question: "What is the best immediate response to a suspected ransomware screen?",
+        question: "What makes ransomware especially disruptive?",
         options: [
-          "Disconnect from networks, report the incident, and avoid paying demands.",
-          "Click links in the message to look for an instant unlock code.",
-          "Copy affected folders onto shared classroom USB drives."
+          "It only displays pop-up advertisements on websites.",
+          "It locks or encrypts files and demands payment to restore access.",
+          "It only changes the desktop wallpaper to a blue colour."
         ],
-        correctIndex: 0,
+        correctIndex: 1,
         correctFeedback:
-          "Correct. Isolating the device limits spread, and reporting allows trained IT or security staff to guide recovery.",
+          "Correct. Ransomware disrupts individuals and organisations by locking important files and pressuring victims to pay for recovery.",
         incorrectFeedback:
-          "Not quite. Disconnecting from networks, reporting the incident, and avoiding payment links helps contain the impact."
+          "Not quite. Unlike simple pop-ups or visual tweaks, ransomware locks or encrypts files and demands payment to restore access."
       }
     }
   ];
@@ -165,7 +156,6 @@
   const stageDescription = document.getElementById("stageDescription");
   const filesCounter = document.getElementById("filesCounter");
   const filesGrid = document.getElementById("filesGrid");
-  const extortionNotice = document.getElementById("extortionNotice");
   const explanationText = document.getElementById("explanationText");
   const encryptedValue = document.getElementById("encryptedValue");
   const encryptedStatus = document.getElementById("encryptedStatus");
@@ -215,7 +205,6 @@
     currentStage = Math.max(0, Math.min(index, STAGES.length - 1));
     const stage = STAGES[currentStage];
 
-    // Stepper tabs
     stepTabs.forEach(function (tab, i) {
       tab.classList.toggle("active", i === currentStage);
       tab.classList.toggle("completed", i < currentStage);
@@ -226,19 +215,15 @@
       }
     });
 
-    // Heading & explanation
     stageTitle.textContent = stage.title;
     stageDescription.textContent = stage.description;
     explanationText.textContent = stage.explanation;
-    extortionNotice.hidden = !stage.showExtortionNotice;
 
-    // Nodes
     nodeCards.forEach(function (card, i) {
       card.classList.toggle("active", i === stage.activeNode);
       card.classList.toggle("visited", i < stage.activeNode);
     });
 
-    // Simulated files
     filesCounter.textContent = stage.counterText;
     filesGrid.innerHTML = "";
     SAMPLE_FILES.forEach(function (filename, i) {
@@ -258,7 +243,6 @@
       filesGrid.appendChild(card);
     });
 
-    // Monitoring panel
     encryptedValue.textContent = stage.filesEncrypted;
     encryptedStatus.textContent = stage.encryptedStatus;
     accessValue.textContent = stage.systemAccess;
@@ -266,10 +250,8 @@
     progressFill.style.width = stage.progress + "%";
     progressTrack.setAttribute("aria-valuenow", String(stage.progress));
 
-    // Quiz
     renderQuiz(stage.quiz);
 
-    // Primary button label
     if (currentStage === STAGES.length - 1) {
       nextBtn.textContent = "Restart Simulation";
     } else {
@@ -277,7 +259,6 @@
     }
   }
 
-  // Event listeners
   stepTabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       const target = Number(tab.getAttribute("data-stage"));
@@ -297,6 +278,5 @@
     renderStage(0);
   });
 
-  // Initial render
   renderStage(0);
 })();
